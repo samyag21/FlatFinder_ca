@@ -10,22 +10,30 @@ type Props = {
 export default function SearchList({ listings }: Props) {
   const [query, setQuery] = useState("");
 
-  // TODO (Task 2b): keep only the listings whose area matches the search text.
-  const visible = listings;
+  const normalizedQuery = query.trim().toLowerCase();
+  const visible = normalizedQuery
+    ? listings.filter((listing) =>
+        listing.area.toLowerCase().includes(normalizedQuery),
+      )
+    : listings;
 
   return (
     <div>
       <input
         className="search"
         placeholder="Search by area"
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
       />
-      {/* TODO (Task 2a): connect the input to the query state. */}
-      {/* TODO (Task 2c): show No flats found when nothing matches. */}
-      <div className="grid">
-        {visible.map((l) => (
-          <FlatCard key={l.id} listing={l} />
-        ))}
-      </div>
+      {visible.length === 0 ? (
+        <p className="empty">No flats found</p>
+      ) : (
+        <div className="grid">
+          {visible.map((listing) => (
+            <FlatCard key={listing.id} listing={listing} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

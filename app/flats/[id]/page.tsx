@@ -1,7 +1,9 @@
 import MapBox from "@/components/MapBox";
-import { getListing } from "@/lib/listings";
+import { getListing, listings } from "@/lib/listings";
 
-// TODO (Task 4c): pre-build one page for every listing.
+export function generateStaticParams() {
+  return listings.map((listing) => ({ id: listing.id }));
+}
 
 export default function FlatPage({ params }: { params: { id: string } }) {
   const listing = getListing(params.id);

@@ -1,10 +1,10 @@
-// TODO (Task 1b): add the FlatType union type here and use it for "type" below.
+export type FlatType = "1BHK" | "2BHK" | "3BHK";
 
 export interface Listing {
   id: string;
   title: string;
   area: string;
-  type: string;
+  type: FlatType;
   rent: number;
   photo: string;
   listedMinutesAgo: number;
@@ -24,7 +24,6 @@ export function getListing(id: string): Listing | undefined {
   return listings.find((l) => l.id === id);
 }
 
-// TODO (Task 1b): return only the listings whose rent is less than or equal to max.
 export function underBudget(list: Listing[], max: number): Listing[] {
-  return list;
+  return list.filter((listing) => listing.rent <= max);
 }
